@@ -1,0 +1,85 @@
+# frozen_string_literal: true
+
+require 'rake'
+require 'fileutils'
+
+PREFIX = ENV.fetch('PREFIX', '/usr/local')
+BINDIR = ENV.fetch('BINDIR', "#{PREFIX}/bin")
+DATADIR = ENV.fetch('DATADIR', "#{PREFIX}/share")
+LIBDIR = ENV.fetch('LIBDIR', "#{PREFIX}/lib")
+
+APP_ID = 'com.github.fabiocolacio.marker'
+
+desc 'Install Marker'
+task :install do
+  puts "Installing Marker to #{PREFIX}..."
+
+  # Install the main script
+  FileUtils.mkdir_p(BINDIR)
+  FileUtils.install('bin/marker', "#{BINDIR}/marker", mode: 0o755)
+
+  # Install Ruby libraries
+  lib_dest = "#{LIBDIR}/marker"
+  FileUtils.mkdir_p(lib_dest)
+  FileUtils.cp_r(Dir['lib/*'], lib_dest)
+
+  # Install data files
+  data_dest = "#{DATADIR}/marker"
+  FileUtils.mkdir_p(data_dest)
+  FileUtils.cp_r(Dir['data/*'], data_dest)
+
+  # Install desktop file
+  desktop_dir = "#{DATADIR}/applications"
+  FileUtils.mkdir_p(desktop_dir)
+  FileUtils.cp("data/#{APP_ID}.desktop", desktop_dir)
+
+  # Install appdata file
+  appdata_dir = "#{DATADIR}/metainfo"
+  FileUtils.mkdir_p(appdata_dir)
+  FileUtils.cp("data/#{APP_ID}.appdata.xml", appdata_dir)
+
+  # Install icons (if they exist)
+  if Dir.exist?('data/icons')
+    icons_dest = "#{DATADIR}/icons"
+    FileUtils.mkdir_p(icons_dest)
+    FileUtils.cp_r('data/icons/.', icons_dest)
+  end
+
+  puts 'Installation complete!'
+  puts ''
+  puts 'Make sure you have the required system dependencies:'
+  puts '  - ruby >= 3.0'
+  puts '  - gtk4'
+  puts '  - libadwaita'
+  puts '  - gtksourceview5'
+  puts '  - webkitgtk-6.0'
+  puts ''
+  puts 'And Ruby gems:'
+  puts '  gem install gtk4 kramdown kramdown-parser-gfm rouge'
+end
+
+desc 'Uninstall Marker'
+task :uninstall do
+  puts "Uninstalling Marker from #{PREFIX}..."
+
+  FileUtils.rm_f("#{BINDIR}/marker")
+  FileUtils.rm_rf("#{LIBDIR}/marker")
+  FileUtils.rm_rf("#{DATADIR}/marker")
+  FileUtils.rm_f("#{DATADIR}/applications/#{APP_ID}.desktop")
+  FileUtils.rm_f("#{DATADIR}/metainfo/#{APP_ID}.appdata.xml")
+
+  puts 'Uninstallation complete!'
+end
+
+desc 'Run Marker without installing'
+task :run do
+  exec('ruby', '-Ilib', 'bin/marker', *ARGV[1..])
+end
+
+desc 'Check code style with RuboCop'
+task :lint do
+  sh 'rubocop lib bin'
+end
+
+desc 'Default task'
+task default: :run

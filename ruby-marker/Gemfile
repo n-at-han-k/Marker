@@ -1,0 +1,30 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+
+# GTK4 bindings for Ruby
+gem 'gtk4', '~> 4.2'
+
+# GtkSourceView for syntax highlighting
+gem 'gtksourceview5', '~> 4.2'
+
+# WebKit for preview
+gem 'webkit2-gtk', '~> 4.2'
+
+# Markdown processing
+gem 'kramdown', '~> 2.4'
+gem 'kramdown-parser-gfm', '~> 1.1'
+
+# Syntax highlighting for code blocks
+gem 'rouge', '~> 4.2'
+
+# YAML frontmatter parsing
+gem 'yaml', '~> 0.3'
+
+# Command line options
+gem 'optparse', '~> 0.4'
+
+group :development do
+  gem 'rubocop', '~> 1.60'
+  gem 'yard', '~> 0.9'
+end

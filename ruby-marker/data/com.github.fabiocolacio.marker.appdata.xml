@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.github.fabiocolacio.marker</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0+</project_license>
+  <name>Marker</name>
+  <summary>A markdown editor for GNOME</summary>
+  <description>
+    <p>
+      Marker is a markdown editor for the GNOME desktop. It features:
+    </p>
+    <ul>
+      <li>Live preview with synchronized scrolling</li>
+      <li>GitHub Flavored Markdown support</li>
+      <li>Math rendering with KaTeX or MathJax</li>
+      <li>Diagram support with Mermaid</li>
+      <li>Syntax highlighting for code blocks</li>
+      <li>Custom CSS themes</li>
+      <li>Multiple view modes (editor only, preview only, dual pane, dual window)</li>
+      <li>Document export to HTML and other formats</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.github.fabiocolacio.marker.desktop</launchable>
+  <url type="homepage">https://github.com/fabiocolacio/Marker</url>
+  <url type="bugtracker">https://github.com/fabiocolacio/Marker/issues</url>
+  <developer_name>Fabio Colacio</developer_name>
+  <update_contact>fabio.colacio.14_at_csu.fullerton.edu</update_contact>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="2024.01.01" date="2024-01-01">
+      <description>
+        <p>Ruby GTK4 port of the Marker markdown editor.</p>
+      </description>
+    </release>
+  </releases>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/fabiocolacio/Marker/master/help/C/figures/scrot1.png</image>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>marker</binary>
+  </provides>
+</component>

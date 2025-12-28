@@ -1,0 +1,10 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Marker - A GTK4 Markdown Editor
+# Copyright (C) 2017-2018 Fabio Colacio
+# Ruby GTK4 conversion 2024
+
+require_relative '../lib/marker'
+
+Marker::Application.run(ARGV)

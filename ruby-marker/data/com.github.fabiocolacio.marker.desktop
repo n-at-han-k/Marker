@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Marker
+GenericName=Markdown Editor
+Comment=A markdown editor for GNOME
+Exec=marker %F
+Icon=com.github.fabiocolacio.marker
+Terminal=false
+Type=Application
+Categories=Office;TextEditor;
+Keywords=markdown;editor;text;
+MimeType=text/markdown;text/x-markdown;
+StartupNotify=true
+StartupWMClass=com.github.fabiocolacio.marker
